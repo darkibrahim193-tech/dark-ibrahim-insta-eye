@@ -1,0 +1,18 @@
+# Session files and credentials - never commit
+session-*
+*.session
+.env
+
+# Local configuration and output data
+config.json
+output/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS files
+.DS_Store
+*.swp
