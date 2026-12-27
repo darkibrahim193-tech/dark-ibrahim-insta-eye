@@ -11,13 +11,28 @@ import os
 import re
 from pathlib import Path
 from typing import List, Optional, Tuple
+from urllib.parse import urlparse
 
 _USERNAME_CHARS = re.compile(r"^[A-Za-z0-9._]+$")
+
+# Hosts accepted for a pasted profile URL. Anything else is rejected
+# rather than guessed at, so look-alike hosts cannot slip through.
+_INSTAGRAM_HOSTS = frozenset(
+    {"instagram.com", "www.instagram.com", "m.instagram.com"}
+)
+
+# First path segments that are Instagram features, never usernames.
+_RESERVED_PATHS = frozenset(
+    {
+        "about", "accounts", "api", "challenge", "developer", "direct",
+        "explore", "legal", "p", "reel", "reels", "stories", "tv",
+    }
+)
 
 
 def normalize_username(raw: Optional[str]) -> str:
     """Strip whitespace and a single leading ``@`` from user input."""
-    if not raw:
+    if not raw or not isinstance(raw, str):
         return ""
     name = raw.strip()
     if name.startswith("@"):
@@ -57,6 +72,67 @@ def validate_username(raw: Optional[str]) -> Tuple[bool, str, List[str]]:
 def is_valid_username(raw: Optional[str]) -> bool:
     """Return True when ``raw`` is a valid Instagram username."""
     return validate_username(raw)[0]
+
+
+def parse_profile_reference(raw: Optional[str]) -> Tuple[bool, str, List[str]]:
+    """Parse a username, ``@username`` or Instagram profile URL.
+
+    Returns ``(is_valid, canonical_username, reasons)``. Accepted:
+    ``name``, ``@name``, ``instagram.com/name`` and
+    ``https://www.instagram.com/name/`` (query string ignored).
+    Rejected: other hosts, credentials or ports in the URL, feature
+    paths such as ``/p/...`` or ``/reel/...``, extra path segments,
+    percent-encoded or control characters, and anything that is not
+    a valid username once extracted. The canonical username keeps
+    the typed case; callers lowercase it for paths/comparison.
+    """
+    if not raw or not isinstance(raw, str):
+        return False, "", ["username is empty"]
+    text = raw.strip()
+    if not text:
+        return False, "", ["username is empty"]
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        return False, "", ["input contains control characters"]
+    if len(text) > 300:
+        return False, "", ["input is too long"]
+    lowered = text.lower()
+    looks_like_url = (
+        "://" in text
+        or lowered.startswith(("instagram.com/", "www.instagram.com/",
+                                 "m.instagram.com/"))
+    )
+    if not looks_like_url:
+        return validate_username(text)
+    candidate = text if "://" in text else "https://" + text
+    try:
+        parsed = urlparse(candidate)
+    except ValueError:
+        return False, "", ["profile URL could not be parsed"]
+    if parsed.scheme not in ("http", "https"):
+        return False, "", ["profile URL must use http or https"]
+    if parsed.username or parsed.password:
+        return False, "", ["profile URL must not contain credentials"]
+    try:
+        port = parsed.port
+    except ValueError:
+        return False, "", ["profile URL has an invalid port"]
+    if port is not None:
+        return False, "", ["profile URL must not contain a port"]
+    if (parsed.hostname or "").lower() not in _INSTAGRAM_HOSTS:
+        return False, "", ["only instagram.com profile URLs are supported"]
+    if "%" in parsed.path:
+        return False, "", ["profile URL must not be percent-encoded"]
+    segments = [seg for seg in parsed.path.split("/") if seg]
+    if len(segments) != 1:
+        return False, "", [
+            "profile URL must look like instagram.com/<username>"
+        ]
+    name = segments[0]
+    if name.lower() in _RESERVED_PATHS:
+        return False, "", [
+            f"instagram.com/{name.lower()} is not a profile page"
+        ]
+    return validate_username(name)
 
 
 def confined_path(base: Path, *parts: str) -> Path:

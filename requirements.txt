@@ -1,4 +1,4 @@
 instaloader>=4.13,<5
-requests>=2.31,<3
+requests>=2.32.4,<3
 rich>=13.7,<15
 pyfiglet>=0.8,<2

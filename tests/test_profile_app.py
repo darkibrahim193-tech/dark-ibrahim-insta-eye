@@ -3,6 +3,7 @@
 import struct
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -66,8 +67,18 @@ class ProfileTests(unittest.TestCase):
 
 
 def synthetic_png(width=320, height=240):
-    header = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR"
-    return header + struct.pack(">II", width, height) + b"\x08\x06\x00\x00\x00"
+    def chunk(tag, data):
+        raw = tag + data
+        return (
+            struct.pack(">I", len(data)) + raw
+            + struct.pack(">I", zlib.crc32(raw) & 0xFFFFFFFF)
+        )
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+        + chunk(b"IEND", b"")
+    )
 
 
 def synthetic_jpeg(width=640, height=480):

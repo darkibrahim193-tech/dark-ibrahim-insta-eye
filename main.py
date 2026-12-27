@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DARK IBRAHIM INSTA EYE v5.0.0 - Instagram OSINT & Scraper Suite.
+"""DARK IBRAHIM INSTA EYE v5.1.0 - Instagram OSINT & Scraper Suite.
 
 Developer : DARK IBRAHIM
 GitHub    : https://github.com/darkibrahim193-tech

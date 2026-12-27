@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dark-ibrahim-insta-eye"
+version = "5.1.0"
+description = "DARK IBRAHIM INSTA EYE - Instagram OSINT & Scraper Suite"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "DARK IBRAHIM" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+]
+dependencies = [
+    "instaloader>=4.13,<5",
+    "requests>=2.32.4,<3",
+    "rich>=13.7,<15",
+    "pyfiglet>=0.8,<2",
+]
+
+[project.scripts]
+insta-eye = "insta_eye.app:main"
+
+[project.urls]
+Homepage = "https://github.com/darkibrahim193-tech/dark-ibrahim-insta-eye"
+
+[tool.setuptools]
+packages = ["insta_eye"]
+
+# Developer-only quality tools (not runtime dependencies):
+#   python3 -m pip install ruff mypy
+#   ruff check insta_eye main.py tests
+#   mypy insta_eye main.py
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+# E/F/W: pycodestyle + pyflakes; I: import order. UP (syntax
+# modernization) is intentionally not selected: the codebase keeps
+# typing.Dict/List style for uniform Python 3.9+ readability.
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+ignore_missing_imports = true
+warn_unused_ignores = true

@@ -16,3 +16,11 @@ venv/
 # Editor / OS files
 .DS_Store
 *.swp
+
+# Private working reports and release archives - never commit
+private-reports/
+*.zip
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/

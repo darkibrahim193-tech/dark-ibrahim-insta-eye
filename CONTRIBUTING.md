@@ -31,7 +31,7 @@ python3 -m venv .venv && source .venv/bin/activate
 ```
 
 ```
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 ## Project layout
@@ -40,7 +40,9 @@ pip install -r requirements.txt
 main.py            thin entry point
 insta_eye/         application package
   app.py           menu dispatch and module handlers
+  analysis.py      public link intelligence and comparison verdicts
   config.py        configuration manager
+  dependencies.py  interpreter-aware dependency diagnostics
   validation.py    username validation and safe paths
   session.py       login and session file safety
   errors.py        error mapping and logging
@@ -73,3 +75,36 @@ no real accounts and no network calls.
 - Escape profile/user text before printing it in the terminal.
 - Map errors to clear messages; log operational details without
   secrets.
+- Lint and type-check before submitting (developer-only tools):
+
+```
+python3 -m pip install ruff mypy
+```
+
+```
+ruff check insta_eye main.py tests
+```
+
+```
+mypy insta_eye main.py
+```
+
+## Workflow
+
+- Work on a branch and keep each change focused and reviewable.
+- Run the full test suite and the lint/type checks above.
+- Update documentation in the same change when behaviour changes;
+  verify every documented command against the real CLI.
+- Bug reports: include the tool version, platform, diagnostics
+  output and reproduction steps with synthetic data. Never include
+  passwords, OTP codes, cookies or session files.
+- Pull requests: describe what changed, why, and how it was tested.
+- Security-sensitive changes (session handling, downloads, input
+  validation, redaction) need tests for the failure paths too, and
+  must preserve the authorized-use boundaries in
+  [SECURITY.md](SECURITY.md). Contributions must not add private
+  profile access, credential handling beyond the user's own login,
+  or private contact harvesting.
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for the full development guide
+and [ARCHITECTURE.md](ARCHITECTURE.md) for the module map.
