@@ -4,7 +4,7 @@
 # prior written permission from DARK IBRAHIM.
 """Ownership watermark, copyright manifest and signature check.
 
-Same policy as SafePhone BD, adapted for a Python terminal tool:
+The INSTA EYE ownership system for this Python terminal tool:
 
 - ``COPYRIGHT-MANIFEST.json`` at the project root records the
   SHA-256 fingerprint of every first-party file.  If a covered

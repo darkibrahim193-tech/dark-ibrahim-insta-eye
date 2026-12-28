@@ -6,8 +6,8 @@ on 2026-12-27.
 ## Unreleased (local, not uploaded)
 
 - License changed from MIT to the INSTA EYE — Free Personal Use,
-  Source-Available Proprietary License (same policy as SafePhone
-  BD), with COPYRIGHT-MANIFEST.json fingerprints, report
+  Source-Available Proprietary License, with
+  COPYRIGHT-MANIFEST.json fingerprints, report
   watermarks and Ed25519 release-signature verification.
   697 automated tests passing. Version and upload pending owner
   decision.

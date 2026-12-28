@@ -261,7 +261,7 @@ and attribution notices must not be removed, replaced or falsified.
 Third-party dependencies keep their own licenses (see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 
-Ownership protection, the same system as SafePhone BD:
+INSTA EYE ownership protection:
 `COPYRIGHT-MANIFEST.json` records the SHA-256 fingerprint of every
 first-party file, generated reports carry the
 `© DARK IBRAHIM — All Rights Reserved.` watermark, and the About
