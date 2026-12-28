@@ -1,5 +1,7 @@
 # Security Policy — DARK IBRAHIM INSTA EYE
 
+© DARK IBRAHIM — All Rights Reserved.
+
 Developer: **DARK IBRAHIM** — https://github.com/darkibrahim193-tech —
 Telegram @Hunter_1B4H14
 

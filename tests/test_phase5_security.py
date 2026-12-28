@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Phase 5 security regression tests (mocked, no real credentials)."""
 
 from __future__ import annotations

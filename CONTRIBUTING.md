@@ -1,5 +1,7 @@
 # Contributing — DARK IBRAHIM INSTA EYE
 
+© DARK IBRAHIM — All Rights Reserved.
+
 Thank you for helping improve INSTA EYE by **DARK IBRAHIM**
 (https://github.com/darkibrahim193-tech, Telegram @Hunter_1B4H14).
 

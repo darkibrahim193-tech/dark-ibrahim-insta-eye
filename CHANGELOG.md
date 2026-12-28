@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+- License changed from MIT to the INSTA EYE — Free Personal Use,
+  Source-Available Proprietary License (same policy as SafePhone BD):
+  free for everyone for personal, non-commercial use; commercial use,
+  redistribution, republishing, distributing modified versions and
+  rebranding or claiming the source code as your own require prior
+  written permission from DARK IBRAHIM. Copyright notices added to
+  first-party source files, README and the About screen, plus the
+  SafePhone BD-style ownership system: COPYRIGHT-MANIFEST.json
+  SHA-256 fingerprints, report watermarks, live About status
+  (ATTRIBUTION INTACT / MODIFIED COPY) and Ed25519 release-signature
+  verification (RELEASE SIGNATURE NOT VERIFIED until the owner
+  signs an official release). 697 tests passing.
+
 ## [5.1.0] - 2026-12-27
 
 Quality recovery pass: reliability, security hardening and test depth,

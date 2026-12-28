@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Atomic file writes shared by reports, snapshots and exports.
 
 Data is written to a temporary file in the same directory and then

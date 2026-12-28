@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Phase 6 UI/UX tests: dashboard, menu, states, responsive layout.
 
 Rendering is captured through a redirected console at fixed widths;

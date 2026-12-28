@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Phase 14 About & Developer tests (local, mocked browser)."""
 
 import hashlib
@@ -161,8 +165,8 @@ class ProfileDataTests(unittest.TestCase):
         for url in EXPECTED_URLS:
             self.assertIn(url, text)
         self.assertIn("Personal user account - not a channel.", text)
-        self.assertIn("MIT", text)
-        self.assertIn("Copyright (c) 2024 DARK IBRAHIM", text)
+        self.assertIn("Free Personal Use, Source-Available Proprietary", text)
+        self.assertIn("Copyright (c) 2024-2026 DARK IBRAHIM", text)
         self.assertIn("instaloader", text)
 
 

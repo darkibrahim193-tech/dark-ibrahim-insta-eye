@@ -3,6 +3,15 @@
 Release notes for v5.1.0, approved by DARK IBRAHIM for upload
 on 2026-12-27.
 
+## Unreleased (local, not uploaded)
+
+- License changed from MIT to the INSTA EYE — Free Personal Use,
+  Source-Available Proprietary License (same policy as SafePhone
+  BD), with COPYRIGHT-MANIFEST.json fingerprints, report
+  watermarks and Ed25519 release-signature verification.
+  697 automated tests passing. Version and upload pending owner
+  decision.
+
 ## Suggested release
 
 - **Tag:** v5.1.0 (pending owner authorization to create)

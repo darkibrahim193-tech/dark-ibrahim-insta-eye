@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Professional TXT / JSON / CSV / HTML reporting.
 
 Reports are timestamped, written atomically under the configured
@@ -22,6 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from . import __author__, __version__
+from .ownership import COPYRIGHT_NOTICE, LICENSE_NAME, OWNER
 from .storage import atomic_write_text
 from .validation import confined_path, validate_username
 
@@ -148,6 +153,13 @@ def build_report_envelope(
         "tool": "DARK IBRAHIM INSTA EYE",
         "version": __version__,
         "developer": __author__,
+        "copyright": COPYRIGHT_NOTICE,
+        "license": LICENSE_NAME,
+        "ownership": {
+            "owner": OWNER,
+            "copyright": COPYRIGHT_NOTICE,
+            "license": LICENSE_NAME,
+        },
         "title": title,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "target": target,
@@ -207,6 +219,8 @@ def render_txt(
     if conclusions:
         lines.append("Conclusions:")
         lines.extend(f"- {item}" for item in conclusions)
+    lines.append("=" * 60)
+    lines.append(COPYRIGHT_NOTICE)
     return "\n".join(lines) + "\n"
 
 
@@ -256,9 +270,14 @@ def render_csv(
             "report.limitations": "; ".join(
                 envelope.get("limitations") or []
             ),
+            "report.copyright": COPYRIGHT_NOTICE,
+            "report.license": LICENSE_NAME,
         }
         for key, value in meta.items():
             writer.writerow([_csv_safe(key), _csv_safe(value)])
+    else:
+        writer.writerow(["report.copyright", COPYRIGHT_NOTICE])
+        writer.writerow(["report.license", LICENSE_NAME])
     for key, value in _flatten(data):
         writer.writerow([_csv_safe(key), _csv_safe(value)])
     return buffer.getvalue()
@@ -291,6 +310,8 @@ def render_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="DARK IBRAHIM">
+<meta name="copyright" content="{COPYRIGHT_NOTICE}">
 <title>{safe_title} - DARK IBRAHIM INSTA EYE</title>
 <style>
 body {{ background:#05070d; color:#e6f1ff; font-family:monospace; margin:24px; }}
@@ -312,7 +333,7 @@ Generated: {datetime.now(timezone.utc).isoformat()}<br>{envelope_html}</div>
 {rows}
 </table>
 <footer>Authorized use only - public profiles or accounts you are
-authorized to access.</footer>
+authorized to access.<br>{COPYRIGHT_NOTICE}</footer>
 </body>
 </html>
 """

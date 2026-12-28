@@ -4,7 +4,7 @@
 
 ![INSTA EYE terminal banner](assets/insta-eye-demo.png)
 
-![Version](https://img.shields.io/badge/Version-5.1.0-red) ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-684_Passing-brightgreen) ![Platforms](https://img.shields.io/badge/Termux_%7C_NetHunter_%7C_Kali_%7C_Arch-Terminal-cyan)
+![Version](https://img.shields.io/badge/Version-5.1.0-red) ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-Custom_Proprietary-red) ![Tests](https://img.shields.io/badge/Tests-697_Passing-brightgreen) ![Platforms](https://img.shields.io/badge/Termux_%7C_NetHunter_%7C_Kali_%7C_Arch-Terminal-cyan)
 
 ```
 Developer : DARK IBRAHIM
@@ -13,7 +13,7 @@ GitHub    : https://github.com/darkibrahim193-tech
 Telegram  : @Hunter_1B4H14
 Website   : https://darkibrahim193-tech.github.io/
 Version   : 5.1.0
-License   : MIT
+License   : Free Personal Use, Source-Available Proprietary
 ```
 
 ## What is INSTA EYE?
@@ -247,8 +247,34 @@ reports, snapshots and downloads stay on your device.
 
 ## License and disclaimer
 
-This project is licensed under the MIT License (see [LICENSE](LICENSE)).
-Third-party dependencies keep their own licenses.
+© 2024-2026 DARK IBRAHIM. All rights reserved.
+
+INSTA EYE is free for everyone for personal, non-commercial use under the
+**INSTA EYE — Free Personal Use, Source-Available Proprietary License**
+(see [LICENSE](LICENSE)). It is not MIT, Apache-2.0, GPL, BSD or any other
+open-source license.
+
+Commercial use, redistribution, republishing, distributing modified
+versions, and rebranding or claiming the source code as your own are
+prohibited without prior written permission from DARK IBRAHIM. Copyright
+and attribution notices must not be removed, replaced or falsified.
+Third-party dependencies keep their own licenses (see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
+
+Ownership protection, the same system as SafePhone BD:
+`COPYRIGHT-MANIFEST.json` records the SHA-256 fingerprint of every
+first-party file, generated reports carry the
+`© DARK IBRAHIM — All Rights Reserved.` watermark, and the About
+screen (menu 14) shows the live status. A changed or removed covered
+file reports `MODIFIED COPY`; an untouched copy reports
+`ATTRIBUTION INTACT`. The release signature is made with the owner's
+own Ed25519 key; until an official signed release is published the
+status honestly reads `RELEASE SIGNATURE NOT VERIFIED`. Verify a copy
+yourself:
+
+```
+python3 -m insta_eye.ownership
+```
 
 Authorized use only: gather data from public profiles, or from accounts
 you own or are authorized to access, for lawful research. DARK IBRAHIM

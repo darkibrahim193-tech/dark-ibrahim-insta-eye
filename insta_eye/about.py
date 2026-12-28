@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Centralized developer profile and About content for INSTA EYE.
 
 This module is the single source of truth for the developer
@@ -16,14 +20,15 @@ from typing import Callable, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
 from . import __version__
+from .ownership import ownership_lines
 
 DEVELOPER_NAME = "DARK IBRAHIM"
 DEVELOPER_TITLE = "Cyber Security Researcher & Tools Developer"
 SLOGAN = "WE DEFEND, NOT DESTROY."
 PROJECT_NAME = "INSTA EYE"
 PROJECT_TAGLINE = "Instagram OSINT & Scraper Suite"
-LICENSE_NAME = "MIT"
-LICENSE_COPYRIGHT = "Copyright (c) 2024 DARK IBRAHIM"
+LICENSE_NAME = "Free Personal Use, Source-Available Proprietary"
+LICENSE_COPYRIGHT = "Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved."
 # Owner-supplied brand artwork, installed exactly as supplied.
 # The terminal shows text branding; this asset serves the
 # project pages and documentation.
@@ -265,6 +270,14 @@ def about_sections() -> List[Tuple[str, List[str]]]:
             [
                 f"{LICENSE_NAME} License",
                 LICENSE_COPYRIGHT,
+                "Free for personal, non-commercial use.",
+                "Commercial use, redistribution,",
+                "republishing, distributing modified",
+                "versions and rebranding require prior",
+                "written permission from DARK IBRAHIM.",
+                "Do not claim the source code as your own.",
+                "See the LICENSE file for full terms.",
+                *ownership_lines(),
                 f"Developed by {DEVELOPER_NAME}.",
                 "Acknowledgements: the open-source Python and",
                 "terminal communities behind the libraries above.",

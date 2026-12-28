@@ -1,3 +1,7 @@
+# Copyright (c) 2024-2026 DARK IBRAHIM. All rights reserved.
+# INSTA EYE - Free Personal Use, Source-Available Proprietary License.
+# See LICENSE. Commercial use, redistribution and rebranding require
+# prior written permission from DARK IBRAHIM.
 """Documentation accuracy checks (Phase 9).
 
 These tests keep the public documentation synchronized with the code:
@@ -129,10 +133,10 @@ class DocumentationTest(unittest.TestCase):
         self.assertLessEqual(int(badge.group(1)), suite.countTestCases())
 
     def test_license_consistent(self):
-        self.assertIn("MIT License", read("LICENSE"))
-        self.assertIn("Copyright (c) 2024 DARK IBRAHIM", read("LICENSE"))
-        self.assertIn('license = { text = "MIT" }', read("pyproject.toml"))
-        self.assertIn("License-MIT", read("README.md"))
+        self.assertIn("Free Personal Use, Source-Available Proprietary License", read("LICENSE"))
+        self.assertIn("Copyright (c) 2024-2026 DARK IBRAHIM", read("LICENSE"))
+        self.assertIn('license = { text = "CUSTOM-PROPRIETARY" }', read("pyproject.toml"))
+        self.assertIn("License-Custom_Proprietary", read("README.md"))
         self.assertIn("Third-party dependencies keep their own licenses",
                       read("README.md"))
 
